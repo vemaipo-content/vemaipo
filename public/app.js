@@ -1,6 +1,6 @@
 import { el, thumb, fold } from '/ui.js';
 import { reveal, typewriter } from '/motion.js';
-import '/background.js';
+import '/intro.js';
 
 const $ = (id) => document.getElementById(id);
 const PAGE = 18, TOP_TAGS = 8;
@@ -86,6 +86,15 @@ function renderTags() {
   if (focused) nodes.find((n) => n.textContent === focused)?.focus();
 }
 
+/* O título entra palavra por palavra, como narração. */
+function narrate(link) {
+  link.replaceChildren(...link.textContent.split(' ').flatMap((word, i) => {
+    const span = el('span', { className: 'word' }, word);
+    span.style.setProperty('--i', i);
+    return [span, ' '];
+  }));
+}
+
 function shelf(kind, name, list) {
   if (!list.length) return [];
   const at = state.limit[kind];
@@ -107,8 +116,12 @@ function render() {
   $('featured').hidden = !first;
   $('featured').classList.toggle('vertical', !!first?.vertical);
   if (first) {
-    $('featured').replaceChildren(thumb(first, true),
-      el('div', {}, el('p', { className: 'kicker' }, 'Vídeo mais novo'), ...text(first, 'h2', false)));
+    const backdrop = thumb(first, true);
+    backdrop.classList.add('scene-bg');
+    backdrop.setAttribute('aria-hidden', 'true');
+    const info = el('div', { className: 'lower' }, el('p', { className: 'kicker' }, 'Vídeo mais novo'), ...text(first, 'h2', false));
+    narrate(info.querySelector('a'));
+    $('featured').replaceChildren(backdrop, thumb(first, true), info);
   }
 
   const about = [state.q.trim() && `“${state.q.trim()}”`, ...state.tags].filter(Boolean).join(' + ');
