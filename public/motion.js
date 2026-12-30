@@ -32,16 +32,28 @@ export function typewriter(input, questions) {
   const list = [first, ...questions];
   if (calm || list.length < 2) return;
   let i = 0, at = first.length, step = -1;
+  const pen = document.createElement('canvas').getContext('2d');
+  // Pergunta comprida: a letra encolhe o bastante para caber inteira. A altura fica igual.
+  const fit = (question) => {
+    input.style.fontSize = input.style.height = '';
+    const { fontWeight, fontSize, fontFamily } = getComputedStyle(input);
+    pen.font = `${fontWeight} ${fontSize} ${fontFamily}`;
+    const scale = (input.clientWidth - 4) / pen.measureText(question).width;
+    if (scale >= 1) return;
+    input.style.height = `${input.offsetHeight}px`;
+    input.style.fontSize = `${parseFloat(fontSize) * scale}px`;
+  };
   const tick = () => {
     let wait = step > 0 ? 75 : 30;
     if (document.activeElement === input || input.value) {
       input.placeholder = first;
+      fit('');
       i = 0; at = first.length; step = -1; wait = 1500;
     } else {
       at += step;
       input.placeholder = list[i].slice(0, at) || '\u00a0';
       if (step > 0 && at >= list[i].length) { step = -1; wait = 2600; }
-      else if (step < 0 && at <= 0) { step = 1; i = (i + 1) % list.length; wait = 400; }
+      else if (step < 0 && at <= 0) { step = 1; i = (i + 1) % list.length; fit(list[i]); wait = 400; }
     }
     setTimeout(tick, wait);
   };
