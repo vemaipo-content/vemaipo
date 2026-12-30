@@ -1,4 +1,5 @@
 import { el, thumb, fold } from '/ui.js';
+import { reveal, typewriter } from '/motion.js';
 
 const $ = (id) => document.getElementById(id);
 const PAGE = 18, TOP_TAGS = 8;
@@ -121,6 +122,7 @@ function render() {
   );
   $('clear').hidden = !filtering;
   renderTags();
+  reveal(document.querySelectorAll('#featured:not([hidden]), #shelves .card'));
 }
 
 const resetLimit = () => { state.limit = { long: PAGE, short: PAGE }; };
@@ -170,6 +172,7 @@ function openVideo(v) {
     $('page').hidden = true;
     watch.hidden = false;
   }
+  reveal($('related').children);
   scrollTo(0, 0);
   $('watch-title').focus({ preventScroll: true });
   document.title = `${v.title} | ${site}`;
@@ -234,6 +237,7 @@ try {
   tagCounts = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt')).map(([t]) => t);
   if (location.pathname !== '/') render(); // a página fica pronta atrás do player
   route();
+  typewriter(input, videos.map((v) => v.title).filter((t) => t.endsWith('?') && t.length <= 32).slice(0, 6));
 } catch {
   $('heading').textContent = 'Não consegui carregar os vídeos. Recarregue a página.';
 }
