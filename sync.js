@@ -11,7 +11,7 @@ const { channelId } = JSON.parse(await readFile(new URL('./config.json', import.
 const videos = new Map(JSON.parse(await readFile(FILE, 'utf8')).map((v) => [v.id, v]));
 const found = await channelVideos(channelId);
 
-let added = 0, failed = 0;
+let added = 0, failed = 0, partial = 0;
 const gone = [];
 for (const id of new Set([...videos.keys(), ...found.keys()])) {
   const old = videos.get(id);
@@ -23,6 +23,7 @@ for (const id of new Set([...videos.keys(), ...found.keys()])) {
     if (old) delete old.offline;
     if (old && (old.manual || !full)) continue;
     const v = await videoDetails(id, found.get(id), channelId);
+    if (v && !v.full) partial++;
     // Sem a página do vídeo (YouTube bloqueou), não troca o que já estava certo.
     if (!v || (old && !v.full)) continue;
     videos.set(id, { id, title: v.title, tags: autoTags(v), vertical: v.vertical, published: old?.published ?? v.published });
@@ -36,4 +37,4 @@ else for (const v of gone) v.offline = true;
 
 const list = [...videos.values()].sort((a, b) => b.published - a.published);
 await writeFile(FILE, `${JSON.stringify(list, null, 2)}\n`);
-console.log(`${added} vídeo(s) novo(s), ${failed} sem resposta, ${list.length} no arquivo.`);
+console.log(`${added} vídeo(s) novo(s), ${failed} sem resposta, ${partial} sem a página do vídeo, ${list.length} no arquivo.`);
