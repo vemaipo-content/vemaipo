@@ -283,17 +283,32 @@ mark { animation: fade .25s; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* O fundo que conta a história */
+/* O fundo: cenas dos vídeos do canal, com a câmera se aproximando devagar */
 body { position: relative; z-index: 0; }
-.story { position: fixed; inset: 72px 0 0; z-index: -1; pointer-events: none; }
-.story svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.story svg > * { opacity: .3; stroke-dasharray: 1; stroke-dashoffset: var(--left, 1); transition: stroke-dashoffset 1.4s var(--ease); }
-.story svg > .red { stroke: var(--red); opacity: .6; }
-.story svg > .dash { stroke-dasharray: 6 12; stroke-dashoffset: 0; opacity: calc((1 - var(--left, 1)) * .25); transition: opacity 1.4s; }
-/* Em que ato a história está */
-.story ol { position: absolute; left: 24px; bottom: 22px; display: grid; gap: 6px; list-style: none; padding: 0; font: 600 .75rem/1.4 Barlow, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.story li { display: flex; align-items: center; gap: 10px; opacity: .3; transition: opacity .4s; }
-.story li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
-.story li.on { opacity: 1; }
-/* Em tela estreita o desenho fica atrás do texto: mais fraco e sem a legenda */
-@media (max-width: 1100px) { .story { opacity: .55; } .story ol { display: none; } }
+.story { position: fixed; inset: 72px 0 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--bg); }
+.story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; scale: 1; transition: opacity 1.8s ease, scale 9s linear; }
+.story img.on { opacity: .55; scale: 1.12; }
+/* Escurece onde há texto, para a leitura continuar fácil */
+.story::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(13 7 6 / .65), rgb(13 7 6 / .2) 70%), linear-gradient(transparent 55%, var(--bg)); }
+.story p { position: absolute; z-index: 1; left: 24px; bottom: 22px; max-width: 180px; border-left: 3px solid var(--red); padding-left: 10px; font-size: .8125rem; color: var(--muted); }
+@media (max-width: 1500px) { .story p { display: none; } }
+
+/* ---- Celular ---- */
+@media (max-width: 600px) {
+  .field { gap: 10px; }
+  .field::before { width: 22px; }
+  #q { font-size: 7.6vw; }
+  .finder { padding-bottom: 36px; }
+  /* Assuntos numa linha só, que se arrasta com o dedo */
+  .finder .tags { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 4px 20px; scrollbar-width: none; }
+  .finder .label + .tags { margin-top: 8px; }
+  .tag { flex: none; padding: 10px 16px; }
+  /* Destaque em coluna: capa grande e o título embaixo */
+  .featured, .featured.vertical { grid-template-columns: 1fr; justify-items: center; gap: 24px; padding: 44px 20px; margin-inline: -8px; }
+  .featured.vertical > .thumb:not(.scene-bg) { width: min(100%, 250px); }
+  .lower { justify-self: stretch; }
+  .featured.vertical .title { font-size: 2.1rem; }
+  .shelf h3 { font-size: 1.8rem; }
+  .stage.vertical .player { width: min(100%, calc(64dvh * 9 / 16)); }
+  body::after { display: none; } /* o granulado pesa em celular */
+}

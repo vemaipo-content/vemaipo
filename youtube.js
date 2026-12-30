@@ -53,7 +53,8 @@ export async function channelVideos(channelId) {
   if (feed.value?.ok) {
     for (const [, entry] of (await feed.value.text()).matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
       const pick = (tag) => unxml(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`).exec(entry)?.[1]);
-      found.set(pick('yt:videoId'), { title: pick('title'), description: pick('media:description'), published: Date.parse(pick('published')) });
+      found.set(pick('yt:videoId'), { title: pick('title'), description: pick('media:description'), published: Date.parse(pick('published')),
+        views: Number(/<media:statistics views="(\d+)"/.exec(entry)?.[1] ?? 0) });
     }
   }
   if (list.value?.ok) {

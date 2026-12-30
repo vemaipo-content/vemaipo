@@ -35,6 +35,9 @@ for (const id of new Set([...videos.keys(), ...found.keys()])) {
 if (gone.length > 3 && gone.length > videos.size / 4) console.warn(`${gone.length} vídeos pareceram fora do ar; ignorei por segurança.`);
 else for (const v of gone) v.offline = true;
 
+// Visualizações (o feed traz as dos 15 mais novos). Só na revisão diária, para não gravar a toda hora.
+if (full) for (const [id, { views }] of found) if (views && videos.has(id)) videos.get(id).views = views;
+
 const list = [...videos.values()].sort((a, b) => b.published - a.published);
 await writeFile(FILE, `${JSON.stringify(list, null, 2)}\n`);
 console.log(`${added} vídeo(s) novo(s), ${failed} sem resposta, ${partial} sem a página do vídeo, ${list.length} no arquivo.`);

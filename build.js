@@ -26,7 +26,8 @@ function page(video) {
 }
 
 await writeFile(new URL('index.html', dist), page());
+await writeFile(new URL('admin.html', dist), (await read('public/admin.html')).replaceAll('{{SITE_NAME}}', esc(config.siteName)).replace('{{REPO}}', esc(config.repo)));
 await writeFile(new URL('404.html', dist), page());
 for (const v of videos) await writeFile(new URL(`assistir/${v.id}.html`, dist), page(v));
-await writeFile(new URL('videos.json', dist), JSON.stringify(videos.map(({ id, title, tags, vertical }) => ({ id, title, tags, vertical }))));
+await writeFile(new URL('videos.json', dist), JSON.stringify(videos.map(({ id, title, tags, vertical, views = 0 }) => ({ id, title, tags, vertical, views }))));
 console.log(`Site montado em dist/ com ${videos.length} vídeos.`);
