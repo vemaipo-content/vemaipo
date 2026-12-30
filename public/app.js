@@ -1,6 +1,7 @@
 import { el, thumb, fold } from '/ui.js';
 import { reveal, typewriter } from '/motion.js';
 import '/intro.js';
+import '/story.js';
 
 const $ = (id) => document.getElementById(id);
 const PAGE = 18, TOP_TAGS = 8;

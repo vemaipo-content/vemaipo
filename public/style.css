@@ -282,3 +282,18 @@ mark { animation: fade .25s; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* O fundo que conta a história */
+body { position: relative; z-index: 0; }
+.story { position: fixed; inset: 72px 0 0; z-index: -1; pointer-events: none; }
+.story svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.story svg > * { opacity: .3; stroke-dasharray: 1; stroke-dashoffset: var(--left, 1); transition: stroke-dashoffset 1.4s var(--ease); }
+.story svg > .red { stroke: var(--red); opacity: .6; }
+.story svg > .dash { stroke-dasharray: 6 12; stroke-dashoffset: 0; opacity: calc((1 - var(--left, 1)) * .25); transition: opacity 1.4s; }
+/* Em que ato a história está */
+.story ol { position: absolute; left: 24px; bottom: 22px; display: grid; gap: 6px; list-style: none; padding: 0; font: 600 .75rem/1.4 Barlow, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.story li { display: flex; align-items: center; gap: 10px; opacity: .3; transition: opacity .4s; }
+.story li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.story li.on { opacity: 1; }
+/* Em tela estreita o desenho fica atrás do texto: mais fraco e sem a legenda */
+@media (max-width: 1100px) { .story { opacity: .55; } .story ol { display: none; } }
