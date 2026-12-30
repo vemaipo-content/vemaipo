@@ -1,0 +1,11 @@
+{
+  "name": "vemaipo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "sync": "node sync.js --full",
+    "build": "node build.js",
+    "start": "node build.js && node preview.js"
+  }
+}

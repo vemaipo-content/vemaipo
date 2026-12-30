@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0706">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com data:; frame-src https://www.youtube-nocookie.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{{TITLE}}</title>
+  {{META}}
+  <link rel="icon" href="/icon.png">
+  <link rel="preload" href="/fonts/shoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-site="{{SITE_NAME}}">
+  <header class="bar">
+    <div class="top">
+      <a class="brand" href="/" aria-label="{{SITE_NAME}}, página inicial"><img src="/vap.png" width="72" height="40" alt=""><span>{{SITE_NAME}}</span></a>
+      {{CHANNEL}}
+    </div>
+  </header>
+
+  <div id="page">
+    <main>
+      <h1 class="sr">{{SITE_NAME}}: busca de vídeos</h1>
+      <search class="finder">
+        <div class="field">
+          <input id="q" type="search" placeholder="Qual é a sua pergunta?" aria-label="Buscar vídeos por título ou assunto" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button id="clear" type="button" hidden>Limpar</button>
+        </div>
+        <div class="thread" aria-hidden="true"></div>
+        <p class="hint">Digite um tema, como aviação ou mistérios.</p>
+        <p id="tags-label" class="label" hidden>Ou escolha um assunto</p>
+        <div id="tags" class="tags" role="group" aria-label="Filtrar por assunto"></div>
+      </search>
+
+      <article id="featured" class="featured" hidden></article>
+      <h2 id="heading" class="heading" aria-live="polite">Carregando vídeos...</h2>
+      <div id="shelves"></div>
+    </main>
+  </div>
+
+  <main id="watch" class="watch" aria-labelledby="watch-title" hidden>
+    <div class="watch-in">
+      <button id="close" class="close" type="button">Voltar</button>
+      <div id="stage" class="stage">
+        <div id="player" class="player"></div>
+        <div class="watch-info">
+          <h2 id="watch-title" tabindex="-1"></h2>
+          <div id="watch-tags" class="tags"></div>
+          <div class="actions">
+            <button id="share" class="primary" type="button">Compartilhar</button>
+            <span id="share-msg" role="status"></span>
+          </div>
+          <a id="on-youtube" target="_blank" rel="noopener">Abrir no YouTube</a>
+        </div>
+      </div>
+      <section id="related-box" class="related">
+        <h3>Sobre o mesmo assunto</h3>
+        <ul id="related" class="grid mixed"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

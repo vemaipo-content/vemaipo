@@ -1,0 +1,44 @@
+name: Publicar site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,37 * * * *' # vídeos novos
+    - cron: '23 9 * * *'   # revisão diária de todos
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Buscar vídeos no canal
+        continue-on-error: true # se o YouTube falhar, publica a lista que já existe
+        run: node sync.js ${{ (github.event.schedule == '23 9 * * *' || github.event_name == 'workflow_dispatch') && '--full' || '' }}
+      - name: Guardar a lista atualizada
+        run: |
+          if ! git diff --quiet videos.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Atualiza a lista de vídeos' videos.json
+            git push
+          fi
+      - run: node build.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
