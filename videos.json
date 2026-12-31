@@ -6,7 +6,8 @@
       "países"
     ],
     "vertical": true,
-    "published": 1798681875000
+    "published": 1798681875000,
+    "views": 4
   },
   {
     "id": "mAYBZibVbdo",
@@ -17,14 +18,16 @@
       "história"
     ],
     "vertical": false,
-    "published": 1798662722000
+    "published": 1798662722000,
+    "views": 6
   },
   {
     "id": "QhIqsnIKZO4",
     "title": "Porque está tão quente?",
     "tags": [],
     "vertical": true,
-    "published": 1798630164000
+    "published": 1798630164000,
+    "views": 1
   },
   {
     "id": "87DoPLZuYgA",
@@ -36,7 +39,7 @@
     ],
     "vertical": false,
     "published": 1798594645000,
-    "views": 2
+    "views": 5
   },
   {
     "id": "Wi7NNQ_J7Tc",
@@ -47,7 +50,7 @@
     ],
     "vertical": true,
     "published": 1798566944000,
-    "views": 2
+    "views": 1
   },
   {
     "id": "cdq9tSRUBrk",
@@ -58,7 +61,7 @@
     ],
     "vertical": true,
     "published": 1798551759000,
-    "views": 3
+    "views": 2
   },
   {
     "id": "920yTmMY10U",
@@ -69,7 +72,7 @@
     ],
     "vertical": true,
     "published": 1798466507000,
-    "views": 2
+    "views": 1
   },
   {
     "id": "KdqpE9lWGsI",
